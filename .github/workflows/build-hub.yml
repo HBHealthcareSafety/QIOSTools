@@ -1,0 +1,42 @@
+name: Build hub listing
+
+# Every push to main re-reads the tools/ and handouts/ folders and rewrites
+# the card lists on index.html, so adding a file through the GitHub website
+# is the only step needed to publish it.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-hub
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild index.html and manifest.json
+        run: python3 scripts/build_index.py
+
+      - name: Commit the rebuilt listing
+        run: |
+          if [ -n "$(git status --porcelain index.html manifest.json)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html manifest.json
+            git commit -m "Rebuild hub listing [skip ci]"
+            git push
+          else
+            echo "Hub listing is already current. Nothing to commit."
+          fi

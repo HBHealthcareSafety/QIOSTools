@@ -1,0 +1,5 @@
+# Course materials for attendees of The QI Operating System™ Course.
+# Reachable by anyone holding the link; kept out of search results.
+# Delete the two lines below to allow search engines to index this site.
+User-agent: *
+Disallow: /

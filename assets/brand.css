@@ -1,0 +1,189 @@
+/* ==========================================================================
+   QI-OS Tools — Influence Ignited! brand stylesheet
+   Palette: HB Healthcare Safety SBC Logo Spec Sheet (eight colours only).
+   Teal #2E5F6B · Rust #BB4835 · Olive #7C7B31 · Tan #B79B75
+   Cream #FAF7F1 · Chartreuse #B3B034 · white · #1A1A1A (declared neutral)
+   No tints, no opacity below 1, no invented colours.
+   Headings Montserrat · Body Nunito Sans.
+   ========================================================================== */
+
+:root {
+  --teal:       #2E5F6B;
+  --rust:       #BB4835;
+  --olive:      #7C7B31;
+  --tan:        #B79B75;
+  --cream:      #FAF7F1;
+  --chartreuse: #B3B034;
+  --white:      #FFFFFF;
+  --ink:        #1A1A1A; /* declared neutral for running copy, not a brand colour */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--teal);
+  line-height: 1.25;
+  margin: 0 0 .5rem;
+}
+
+a { color: var(--teal); }
+a:hover { color: var(--rust); }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---------- Masthead: plain teal ground, per the brand standard ---------- */
+
+.masthead {
+  background: var(--teal);
+  color: var(--cream);
+  padding: 2.75rem 0 2.25rem;
+  border-bottom: 6px solid var(--chartreuse);
+}
+.masthead h1 {
+  color: var(--white);
+  font-weight: 300;              /* Montserrat Light text stand-in for the wordmark */
+  letter-spacing: .02em;
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  margin: 0 0 .35rem;
+}
+.masthead h1 .mark {
+  font-size: .38em;
+  font-weight: 600;
+  vertical-align: .9em;
+  letter-spacing: 0;
+}
+.masthead p {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--cream);
+  font-size: 1.05rem;
+}
+/* Cream, not chartreuse: chartreuse on a teal ground measures about 3:1,
+   which is below the 4.5:1 a small uppercase label needs to stay legible.
+   Chartreuse carries the teal ground on the masthead keyline instead. */
+.masthead .eyebrow {
+  font-family: "Montserrat", sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin: 0 0 .75rem;
+}
+
+/* ---------- Sections ---------- */
+
+main { padding: 3rem 0 1rem; }
+
+.section { margin: 0 0 3.25rem; }
+.section > h2 {
+  font-size: 1.5rem;
+  margin-bottom: .25rem;
+}
+.section > .section-note {
+  margin: 0 0 1.5rem;
+  color: var(--olive);
+  max-width: 62ch;
+}
+.label {
+  font-family: "Montserrat", sans-serif;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--tan);
+  margin: 0 0 .4rem;
+}
+
+/* ---------- Cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--tan);
+  border-left: 5px solid var(--teal);
+  padding: 1.25rem 1.3rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.card:hover { border-left-color: var(--rust); }
+.card .kind {
+  font-family: "Montserrat", sans-serif;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: .45rem;
+}
+.card .title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--teal);
+  margin-bottom: .4rem;
+}
+.card:hover .title { color: var(--rust); }
+.card .meta {
+  margin-top: auto;
+  padding-top: .8rem;
+  font-size: .82rem;
+  color: var(--olive);
+}
+
+.empty {
+  background: var(--white);
+  border: 1px dashed var(--tan);
+  padding: 1.5rem;
+  color: var(--olive);
+}
+
+/* ---------- Footer with the IP markings ---------- */
+
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--tan);
+  background: var(--cream);
+  padding: 1.75rem 0 2.5rem;
+}
+.site-footer p {
+  margin: 0 0 .35rem;
+  font-size: .8rem;
+  color: var(--olive);
+}
+
+/* ---------- Tool pages: shared header strip ---------- */
+
+.toolbar {
+  background: var(--teal);
+  color: var(--cream);
+  padding: 1rem 0;
+}
+.toolbar a { color: var(--chartreuse); text-decoration: none; font-family: "Montserrat", sans-serif; font-size: .85rem; letter-spacing: .04em; }
+.toolbar a:hover { color: var(--white); }
+
+@media print {
+  .masthead, .toolbar { background: var(--white); color: var(--ink); border-bottom: 2px solid var(--teal); }
+  .masthead h1, .masthead p { color: var(--teal); }
+}
